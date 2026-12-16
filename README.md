@@ -32,7 +32,7 @@ estimator with conformal intervals.
 | `make_paper_figures.py` | Compact 2×2 simulation figure and 3-panel estimation figure |
 | `make_fig_sim_row.py` | One-row (1×4) version of the simulation figure |
 | `literature_results.json` | Output of `literature_comparison.py` |
-| `figures/` | Result figures (PDF) |
+| `figures/` | Result figures (PDF, with PNG copies shown below) |
 
 ## Requirements
 
@@ -55,3 +55,90 @@ python make_fig_sim_row.py . figures/fig_sim_row.pdf
 
 `estimation_results.json` is not included in the repository. Run
 `estimation_benchmark.py` to generate it before the scripts that read it.
+
+## Results
+
+Some figures carry French axis labels: they were produced with `python run_all.py fr`
+and `python make_estimation_figures.py fr`. Each figure is also available as a PDF in
+`figures/`.
+
+### Threshold dynamics and treatment
+
+**Forward bifurcation, effect of behavior and of treatment** (`make_fig_sim_row.py`).
+(a) Endemic viral load given by the closed-form formula and by long simulations as
+R0 varies. (b) Endemic viral load versus the saturation constant k at R0 = 1.5.
+(c) R0 versus the ART initiation rate τ for several values of p_T/p.
+(d) Endemic viral load and prevalence versus τ.
+
+![Simulation results](figures/fig_sim_row.png)
+
+**Time series** (`run_all.py`). Infected classes for R0 = 0.80 and R0 = 1.50, and the
+susceptible and suppressed classes for R0 = 1.50.
+
+![Time series](figures/fig_timeseries.png)
+
+**Convergence to the endemic equilibrium** (`run_all.py`). Trajectories in the (I, V)
+plane from different initial states, R0 = 1.50.
+
+![Phase portrait](figures/fig_phase.png)
+
+**Forward bifurcation at R0 = 1** (`run_all.py`).
+
+![Bifurcation](figures/fig_bifurcation.png)
+
+**Effect of the behavioral saturation k** (`run_all.py`). (a) Infectious individuals over
+time for several k at R0 = 1.50. (b) Endemic viral load versus k.
+
+![Effect of k](figures/fig_k_effect.png)
+
+**Effect of treatment** (`run_all.py`). (a) R0 versus τ for several p_T/p.
+(b) Endemic viral load and prevalence versus τ, up to the elimination threshold τ_c.
+
+![Effect of treatment](figures/fig_treatment.png)
+
+**Sensitivity analysis** (`run_all.py`). (a) Normalized sensitivity indices of R0.
+(b) Partial rank correlation coefficients (PRCC) with the endemic viral load.
+
+![Sensitivity](figures/fig_sensitivity.png)
+
+**Bifurcation and treatment (two-panel version).** No script in this repository
+generates this figure.
+
+![Bifurcation and treatment](figures/fig_sim_two.png)
+
+### Parameter estimation
+
+**Benchmark summary** (`make_paper_figures.py`). (a) Relative errors of the four
+estimators on 20 synthetic datasets. (b) Fits and forecast for one dataset.
+(c) MCMC posterior sample of (τ, α).
+
+![Estimation results](figures/fig_est_main.png)
+
+**Relative errors of the estimates** (`make_estimation_figures.py`).
+
+![Estimation errors](figures/fig_est_errors.png)
+
+**Example fit and MCMC posterior** (`make_estimation_figures.py`).
+
+![Example fit](figures/fig_est_example.png)
+
+**Estimated versus true R0** (`make_estimation_figures.py`).
+
+![R0 estimates](figures/fig_est_R0.png)
+
+**Profile likelihood of the suppression rate α**, with the 95% χ²₁ threshold. No
+script in this repository generates this figure.
+
+![Profile likelihood of alpha](figures/fig_profile_alpha.png)
+
+### Literature-based parameter set
+
+**Baseline versus literature-based parameters** (`literature_comparison.py`).
+(a) Prevalence and (b) incidence, with the CODPHIA 2024 values. (c), (d) Annual flows
+for the two parameter sets.
+
+![Literature comparison](figures/fig_lit_compare.png)
+
+## License
+
+This code is released under the MIT License (see `LICENSE`).
