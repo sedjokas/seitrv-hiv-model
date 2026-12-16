@@ -1,5 +1,13 @@
 # SEITRV model of HIV/AIDS with viral-load-driven incidence and treatment
 
+Code and result figures for the paper:
+
+> **A viral-load-driven HIV/AIDS model with treatment: threshold dynamics and
+> AI-assisted parameter estimation.**
+> Submitted to the International Workshop on Applied AI & Mathematical Methods for
+> Real-world Applications (A2MRA 2027), April 13-15, 2027, Delft, The Netherlands
+> (Procedia Computer Science).
+
 Python code and result figures for a six-compartment HIV/AIDS model
 (S, E, I, T, R and an aggregate viral load V) with saturated incidence
 f(V) = βV / (1 + kV) and antiretroviral treatment (initiation, suppression,
